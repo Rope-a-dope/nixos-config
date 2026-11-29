@@ -19,6 +19,52 @@
 
   xdg.configFile."niri/config.kdl".source = ./niri-config.kdl;
 
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications = {
+      "image/jpeg" = "qimgv.desktop";
+      "image/png" = "qimgv.desktop";
+      "image/gif" = "qimgv.desktop";
+      "image/webp" = "qimgv.desktop";
+      "image/tiff" = "qimgv.desktop";
+      "image/bmp" = "qimgv.desktop";
+      "image/avif" = "qimgv.desktop";
+      "image/svg+xml" = "qimgv.desktop";
+      "video/mpeg" = "mpv.desktop";
+      "video/x-mpeg2" = "mpv.desktop";
+      "video/mp4v-es" = "mpv.desktop";
+      "video/x-m4v" = "mpv.desktop";
+      "video/mp4" = "mpv.desktop";
+      "video/divx" = "mpv.desktop";
+      "video/vnd.divx" = "mpv.desktop";
+      "video/msvideo" = "mpv.desktop";
+      "video/x-msvideo" = "mpv.desktop";
+      "video/ogg" = "mpv.desktop";
+      "video/quicktime" = "mpv.desktop";
+      "video/x-ms-asf" = "mpv.desktop";
+      "video/x-ms-wmv" = "mpv.desktop";
+      "video/x-avi" = "mpv.desktop";
+      "video/avi" = "mpv.desktop";
+      "video/flv" = "mpv.desktop";
+      "video/x-flv" = "mpv.desktop";
+      "video/x-theora" = "mpv.desktop";
+      "video/x-theora+ogg" = "mpv.desktop";
+      "video/x-matroska" = "mpv.desktop";
+      "video/mkv" = "mpv.desktop";
+      "video/webm" = "mpv.desktop";
+      "video/x-ogm" = "mpv.desktop";
+      "video/x-ogm+ogg" = "mpv.desktop";
+      "video/mp2t" = "mpv.desktop";
+      "video/3gp" = "mpv.desktop";
+      "video/3gpp" = "mpv.desktop";
+      "video/3gpp2" = "mpv.desktop";
+      "video/dv" = "mpv.desktop";
+      "video/vnd.avi" = "mpv.desktop";
+      "application/pdf" = "zathura.desktop";
+      "x-scheme-handler/claude-cli" = "claude-code-url-handler.desktop";
+    };
+  };
+
   # Start Noctalia only inside a Niri session, not COSMIC.
   systemd.user.services.noctalia.Service.ExecCondition =
     "${pkgs.writeShellScript "noctalia-niri-only" ''
