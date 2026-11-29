@@ -364,7 +364,7 @@ binds {
     // Suggested binds for running programs: terminal, app launcher, screen locker.
     Super+Return hotkey-overlay-title="Open a Terminal: WezTerm" { spawn "wezterm"; }
     Super+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
-    Super+B hotkey-overlay-title="Open Browser: Brave" { spawn "brave"; }
+    Super+B hotkey-overlay-title="Open Browser: Brave Origin" { spawn "brave-origin"; }
     Super+D hotkey-overlay-title="Toggle Voice Dictation" { spawn "voxtype" "record" "toggle"; }
     Super+E hotkey-overlay-title="Open Doom Emacs" { spawn "emacsclient" "-c"; }
     Super+Shift+S hotkey-overlay-title="Open Satty" { spawn-sh "noctalia msg screenshot-region --pipe-to-command --pipe-command 'satty -f -'"; }
