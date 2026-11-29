@@ -4,7 +4,13 @@
   flake.nixosConfigurations.beelink = inputs.nixpkgs.lib.nixosSystem {
     system = "x86_64-linux";
 
-    specialArgs = { inherit inputs; };
+    specialArgs = {
+      inherit inputs;
+      pkgs-unstable = import inputs.nixpkgs-unstable {
+        system = "x86_64-linux";
+        config.allowUnfree = true;
+      };
+    };
 
     modules = [
       inputs.self.nixosModules.diskoBeelink
@@ -25,7 +31,7 @@
       inputs.self.nixosModules.syncthing
       inputs.self.nixosModules.homepage
 
-      ({ config, pkgs, ... }: {
+      ({ config, pkgs, pkgs-unstable, ... }: {
         nix.settings.experimental-features = [
           "nix-command"
           "flakes"
@@ -54,13 +60,8 @@
         home-manager.useGlobalPkgs = true;
         home-manager.useUserPackages = true;
         home-manager.extraSpecialArgs = {
-          inherit inputs;
-          pkgs-unstable = import inputs.nixpkgs-unstable {
-            system = pkgs.stdenv.hostPlatform.system;
-            config.allowUnfree = true;
-          };
+          inherit inputs pkgs-unstable;
         };
-
         home-manager.users.smallv = {
           imports = [
             ../../home/common.nix
@@ -72,7 +73,6 @@
           requires = [ "mnt-Backup.mount" ];
           after = [ "mnt-Backup.mount" ];
         };
-
 
         services.openssh = {
           enable = true;

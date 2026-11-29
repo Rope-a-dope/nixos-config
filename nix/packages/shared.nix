@@ -1,10 +1,8 @@
-{ inputs, ... }:
+{ ... }:
 
 {
-  flake.nixosModules.sharedPackages = { pkgs, ... }: {
-    programs.fish = {
-      enable = true;
-    };
+  flake.nixosModules.sharedPackages = { pkgs, pkgs-unstable, ... }: {
+    programs.fish.enable = true;
 
     environment.systemPackages = with pkgs; [
       gcc
@@ -12,9 +10,9 @@
       fastfetch
       flirt
       moreutils
-      inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.neovim
+      pkgs-unstable.neovim
       nixfmt
-      inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.tailwindcss_4
+      pkgs-unstable.tailwindcss_4
       tree
       tree-sitter
     ];
