@@ -12,7 +12,6 @@
       moreutils
       pkgs-unstable.neovim
       nixfmt
-      pkgs-unstable.tailwindcss_4
       tree
       tree-sitter
     ];
