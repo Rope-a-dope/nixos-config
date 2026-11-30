@@ -16,6 +16,7 @@
         "/mnt/Backup/Documents/Paperless"
         "/var/lib/paperless"
         "/var/lib/paperless-backup"
+        "/var/lib/jellyfin"
       ];
 
       backupPrepareCommand = ''
