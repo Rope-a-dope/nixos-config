@@ -62,11 +62,6 @@
       flake = false;
     };
 
-    disko = {
-      url = "github:nix-community/disko";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     voxtype = {
       url = "github:peteonrails/voxtype/v1.2.1";
       inputs.nixpkgs.follows = "nixpkgs";
