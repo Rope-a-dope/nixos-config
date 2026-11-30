@@ -1,8 +1,11 @@
 { ... }:
 
 {
-  flake.nixosModules.postgresql = { pkgs, ... }: {
-    # PostgreSQL 18 is shared by Immich and Paperless.
-    services.postgresql.package = pkgs.postgresql_18;
+  flake.nixosModules.postgresql = { pkgs-unstable, ... }: {
+    services.postgresql.package =
+      pkgs-unstable.postgresql_19.withPackages (ps: [
+        ps.pgvector
+        ps.vectorchord
+      ]);
   };
 }
