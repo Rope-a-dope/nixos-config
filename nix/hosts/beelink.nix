@@ -27,7 +27,7 @@
       inputs.self.nixosModules.syncthing
       inputs.self.nixosModules.homepage
 
-      ({ config, ... }: {
+      ({ ... }: {
         networking.hostName = "beelink";
         networking.networkmanager.enable = true;
 
@@ -60,15 +60,6 @@
           sopsFile = ../../secrets/secrets.yaml;
           key = "restic/repository_password";
         };
-
-        sops.secrets."paperless-db-password" = {
-          sopsFile = ../../secrets/secrets.yaml;
-          key = "paperless/db_password";
-        };
-
-        sops.templates."paperless-environment".content = ''
-          PAPERLESS_DBPASS=${config.sops.placeholder."paperless-db-password"}
-        '';
 
         system.stateVersion = "26.05";
       })

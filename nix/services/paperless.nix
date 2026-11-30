@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  flake.nixosModules.paperless = { config, ... }: {
+  flake.nixosModules.paperless = { ... }: {
     services.paperless = {
       enable = true;
 
@@ -12,15 +12,9 @@
       mediaDir = "/mnt/Backup/Documents/Paperless/documents";
       consumptionDir = "/mnt/Backup/Documents/Paperless/consume";
 
-      database.createLocally = false;
-
-      environmentFile = config.sops.templates."paperless-environment".path;
+      database.createLocally = true;
 
       settings = {
-        PAPERLESS_DBENGINE = "postgresql";
-        PAPERLESS_DBHOST = "127.0.0.1";
-        PAPERLESS_DBNAME = "paperless";
-        PAPERLESS_DBUSER = "paperless";
         PAPERLESS_URL = "https://paperless.home.arpa";
         PAPERLESS_TIME_ZONE = "America/Los_Angeles";
       };
