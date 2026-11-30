@@ -29,6 +29,20 @@ let
       rev = "cd47a790f3cfce9e9dfeb7a1c4ed85433c906158";
       hash = "sha256-sEyxtNu1VEsU7Txi02ZVJirwYL7GKBh2VI7SbyVht6c=";
     };
+
+    postPatch = ''
+      # peneira-symbols needs Universal Ctags JSON output. Call it by store
+      # path instead of PATH, where `ctags` is Emacs ctags or missing.
+      substituteInPlace peneira.lua \
+        --replace-fail '"ctags --output-format=json' \
+          '"${pkgs.universal-ctags}/bin/ctags --output-format=json'
+
+      # New picker windows may not have window/number-lines yet (this config
+      # adds it from a WinSetOption hook); don't abort the picker over that.
+      substituteInPlace peneira.kak \
+        --replace-fail '    remove-highlighter window/number-lines' \
+          '    try %{ remove-highlighter window/number-lines }'
+    '';
   };
 
   # Kakeidoscope executable
