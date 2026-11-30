@@ -14,6 +14,7 @@
         "/mnt/Backup/Photos/Immich"
         "/var/lib/immich-backup"
         "/mnt/Backup/Documents/Paperless"
+        "/var/lib/paperless"
         "/var/lib/paperless-backup"
       ];
 
