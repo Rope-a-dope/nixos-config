@@ -6,16 +6,12 @@
 
     specialArgs = {
       inherit inputs;
-      pkgs-unstable = import inputs.nixpkgs-unstable {
-        system = "x86_64-linux";
-        config.allowUnfree = true;
-      };
     };
 
     modules = [
       inputs.self.nixosModules.beelinkHardware
+      inputs.self.nixosModules.base
       inputs.self.nixosModules.sops
-      inputs.home-manager.nixosModules.home-manager
       inputs.self.nixosModules.sharedPackages
       inputs.self.nixosModules.kakouneEditor
       inputs.self.nixosModules.adguardhome
@@ -31,23 +27,12 @@
       inputs.self.nixosModules.syncthing
       inputs.self.nixosModules.homepage
 
-      ({ config, pkgs, pkgs-unstable, ... }: {
-        nix.settings.experimental-features = [
-          "nix-command"
-          "flakes"
-        ];
-
+      ({ config, ... }: {
         networking.hostName = "beelink";
         networking.networkmanager.enable = true;
 
-        time.timeZone = "America/Los_Angeles";
-
         users.users.smallv = {
-          isNormalUser = true;
-          shell = pkgs.fish;
           extraGroups = [
-            "wheel"
-            "networkmanager"
             "video"
             "render"
           ];
@@ -57,30 +42,9 @@
           ];
         };
 
-        home-manager.useGlobalPkgs = true;
-        home-manager.useUserPackages = true;
-        home-manager.extraSpecialArgs = {
-          inherit inputs pkgs-unstable;
-        };
-        home-manager.users.smallv = {
-          imports = [
-            ../../home/common.nix
-            ../../home/editors.nix
-          ];
-        };
-
         systemd.services.syncthing = {
           requires = [ "mnt-Backup.mount" ];
           after = [ "mnt-Backup.mount" ];
-        };
-
-        services.openssh = {
-          enable = true;
-          settings = {
-            PasswordAuthentication = false;
-            KbdInteractiveAuthentication = false;
-            PermitRootLogin = "no";
-          };
         };
 
         services.tailscale = {
