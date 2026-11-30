@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  flake.nixosModules.resticBackup = { pkgs, ... }: {
+  flake.nixosModules.resticBackup = { config, pkgs, ... }: {
     services.restic.backups.server = {
       package = pkgs.restic;
       user = "root";
@@ -66,9 +66,9 @@
       ];
 
       path = [
-        pkgs.util-linux
-        pkgs.postgresql_18
+        config.services.postgresql.package
         pkgs.coreutils
+        pkgs.util-linux
       ];
     };
   };
