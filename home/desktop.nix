@@ -81,7 +81,6 @@
     pkgs.symbola
     pkgs.stirling-pdf-desktop
     pkgs-unstable.zathura
-    pkgs-unstable.zathuraPkgs.zathura_pdf_mupdf
   ];
 
   xdg.configFile."wezterm/wezterm.lua".source = ./wezterm.lua;
