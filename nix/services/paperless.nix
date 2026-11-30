@@ -17,6 +17,7 @@
       environmentFile = config.sops.templates."paperless-environment".path;
 
       settings = {
+        PAPERLESS_DBENGINE = "postgresql";
         PAPERLESS_DBHOST = "127.0.0.1";
         PAPERLESS_DBNAME = "paperless";
         PAPERLESS_DBUSER = "paperless";
