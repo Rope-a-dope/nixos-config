@@ -19,7 +19,6 @@ require-module config-pickers
 require-module config-repl
 require-module config-search
 require-module config-surround
-require-module config-tree-sitter
 require-module config-windowing
 require-module config-yank
 

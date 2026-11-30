@@ -87,9 +87,6 @@ in
       --replace-fail '@hop-kak@' '${pkgs.kakounePlugins.hop-kak}/share/kak/bin/hop-kak'
   '';
 
-  xdg.configFile."kak-tree-sitter/config.toml".source =
-    ./kak-tree-sitter/config.toml;
-
   home.packages = [
     pkgs.helix
     pkgs.python3
