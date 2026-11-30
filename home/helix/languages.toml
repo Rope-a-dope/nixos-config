@@ -18,4 +18,3 @@ formatter = { command = "nixfmt" }
 [[language]]
 name = "rust"
 auto-format = true
-formatter = { command = "rustfmt" }
