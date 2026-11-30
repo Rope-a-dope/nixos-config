@@ -47,6 +47,11 @@
       flake = false;
     };
 
+    modern-web-guidance = {
+      url = "github:GoogleChrome/modern-web-guidance";
+      flake = false;
+    };
+
     hallmark = {
       url = "github:Nutlope/hallmark";
       flake = false;

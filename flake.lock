@@ -201,6 +201,22 @@
         "type": "github"
       }
     },
+    "modern-web-guidance": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796050485,
+        "narHash": "sha256-PZ6SFwvVnTi2WMUfe++0STj/PEZfrxCfFpSgGebCq0M=",
+        "owner": "GoogleChrome",
+        "repo": "modern-web-guidance",
+        "rev": "9eb7c2884b645e85d6da1731fcaa96f5146f01a6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "GoogleChrome",
+        "repo": "modern-web-guidance",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1795370043,
@@ -303,6 +319,7 @@
         "home-manager": "home-manager",
         "impeccable": "impeccable",
         "import-tree": "import-tree",
+        "modern-web-guidance": "modern-web-guidance",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "noctalia": "noctalia",
