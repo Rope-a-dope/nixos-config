@@ -8,7 +8,6 @@ formatter = { command = "mix", args = ["format", "--stdin-filename", "%{buffer_n
 name = "heex"
 language-servers = ["elixir-ls"]
 auto-format = true
-indent = { tab-width = 2, unit = " " }
 formatter = { command = "mix", args = ["format", "--stdin-filename", "%{buffer_name}", "-"] }
 
 [[language]]
