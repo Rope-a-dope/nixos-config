@@ -2,7 +2,7 @@ provide-module config-hop %{
   evaluate-commands %sh{ @hop-kak@ --init }
 
   map global user h ':hop-kak<ret>' -docstring 'Hop to character'
-  map global user w ':hop-kak-words<ret>' -docstring 'Hop to word'
+  map global user j ':hop-kak-words<ret>' -docstring 'Hop to word'
 
   declare-option str hop_kak_keyset 'etisura,cnovpdwqxyghfbjz'
 

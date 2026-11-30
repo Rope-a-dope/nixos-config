@@ -4,7 +4,7 @@ provide-module config-phantom-selection %{
   declare-user-mode phantom-selection
 
   # Enter Phantom Selection mode
-  map global user P ':enter-user-mode phantom-selection<ret>' \
+  map global user z ':enter-user-mode phantom-selection<ret>' \
     -docstring 'Phantom selections'
 
   # Phantom Selection actions

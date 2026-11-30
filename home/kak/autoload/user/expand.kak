@@ -1,15 +1,6 @@
 provide-module config-expand %{
   require-module expand
 
-  # Avoid conflict with the custom B buffer text object.
-  set-option global expand_commands %{
-    expand-impl %{ exec <a-a>b }
-    expand-impl %{ exec <a-a>r }
-    expand-impl %{ exec <a-i>i }
-    expand-impl %{ exec '<a-:><a-;>k<a-K>^$<ret><a-i>i' }
-    expand-impl %{ exec '<a-:>j<a-K>^$<ret><a-i>i' }
-  }
-
   declare-user-mode expand
 
   # Space e — expand once

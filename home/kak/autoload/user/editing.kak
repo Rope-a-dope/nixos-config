@@ -54,8 +54,5 @@ provide-module config-editing %{
   set-face global StatusLineInfo rgb:d3c6aa,rgb:3d484d
   set-face global StatusLineValue rgb:dbbc7f,rgb:343f44
 
-  # Buffer text object (use B to avoid conflict with built-in f)
-  map global object 'B' '<esc>: text-object-buffer<ret>' -docstring 'buffer'
-
   map global user c ':cursorcolumn<ret>' -docstring 'Toggle cursor column'
 }
