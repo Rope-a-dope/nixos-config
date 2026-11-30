@@ -12,5 +12,29 @@ provide-module config-lsp %{
     }
   }
 
+  # Nix: use the installed nil server instead of kakoune-lsp's default (nixd).
+  # kakoune-lsp only applies its defaults when lsp_servers is still empty.
+  hook -group config-lsp-nix global BufSetOption filetype=nix %{
+    set-option buffer lsp_servers %{
+      [nil]
+      root_globs = ["flake.nix", "shell.nix", ".git", ".hg"]
+      settings_section = "nil"
+      [nil.settings.nil]
+      formatting.command = ["nixfmt", "-"]
+    }
+  }
+
+  # Keybindings
+  # Full kakoune-lsp mode: rename (R), format (f), diagnostics (e), symbols (s/S), ...
+  map global user L ':enter-user-mode lsp<ret>' -docstring 'LSP commands'
+
+  # Frequent actions
+  map global user k ':lsp-hover<ret>' -docstring 'LSP hover'
+  map global user a ':lsp-code-actions<ret>' -docstring 'LSP code actions'
+
+  map global goto d '<esc>: lsp-definition<ret>' -docstring 'LSP definition'
+  map global goto r '<esc>: lsp-references<ret>' -docstring 'LSP references'
+  map global goto y '<esc>: lsp-type-definition<ret>' -docstring 'LSP type definition'
+
   lsp-enable
 }
