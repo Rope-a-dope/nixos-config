@@ -20,8 +20,10 @@ provide-module config-niri %{
   }
 
   define-command niri-split-right %{
-    nop %sh{
-      niri msg action spawn -- $TERM kak -c $kak_session
+    evaluate-commands %sh{
+      if ! niri msg action spawn -- wezterm start -- kak -c "$kak_session" >/dev/null; then
+        echo "fail 'niri-split-right: Niri is not reachable (see *debug*)'"
+      fi
     }
   }
 }
