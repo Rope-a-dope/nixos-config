@@ -1,5 +1,4 @@
 require-module byline
-require-module config-bookmarks
 require-module config-completion
 require-module config-directory
 require-module config-editing

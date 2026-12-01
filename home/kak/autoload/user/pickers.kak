@@ -30,6 +30,7 @@ provide-module config-pickers %{
   }
 
   map global user-buffer b ':buffer-picker<ret>' -docstring 'Fuzzy buffer picker'
+  map global user-buffer '(' ':buffer-previous<ret>' -docstring 'Previous buffer'
   map global user-buffer ')' ':buffer-next<ret>' -docstring 'Next buffer'
   map global user-buffer d ':delete-buffer<ret>' -docstring 'Delete buffer'
   map global user-buffer D ':delete-buffer!<ret>' -docstring 'Force-delete buffer'
