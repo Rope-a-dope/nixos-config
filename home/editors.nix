@@ -90,6 +90,8 @@ in
   home.packages = [
     pkgs.helix
     pkgs.kakoune
+    # Used by Kakoune's filetype detection (rc/detection/file.kak).
+    pkgs.file
     pkgs.python3
     pkgs.luajit
     kakouneKakeidoscope
