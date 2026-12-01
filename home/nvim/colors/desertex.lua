@@ -3,7 +3,6 @@
 -- Keeps the terminal's default background.
 
 vim.opt.termguicolors = true
-vim.g.colors_name = "desertex_kakoune"
 
 local c = {
   salmon = "#fa8072",
@@ -30,6 +29,9 @@ vim.cmd("highlight clear")
 if vim.fn.exists("syntax_on") == 1 then
   vim.cmd("syntax reset")
 end
+
+-- Set after `highlight clear`, which resets g:colors_name.
+vim.g.colors_name = "desertex"
 
 local function hi(group, opts)
   vim.api.nvim_set_hl(0, group, opts)
