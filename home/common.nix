@@ -74,11 +74,15 @@
   programs.fzf = {
     enable = true;
     enableFishIntegration = true;
+    # Leave Ctrl-R to Atuin.
+    historyWidget.command = "";
   };
 
   programs.nushell = {
     enable = true;
     package = pkgs-unstable.nushell;
+    # Keep the pre-26.11 default.
+    loadSessionVariables = false;
   };
 
   home.packages =

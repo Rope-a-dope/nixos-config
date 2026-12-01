@@ -1,10 +1,10 @@
 { ... }:
 
 {
-  flake.nixosModules.immich = { pkgs-unstable, ... }: {
+  flake.nixosModules.immich = { pkgs, ... }: {
     services.immich = {
       enable = true;
-      package = pkgs-unstable.immich;
+      package = pkgs.immich;
       mediaLocation = "/mnt/Backup/Photos/Immich";
       host = "127.0.0.1";
       openFirewall = false;
