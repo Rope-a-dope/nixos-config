@@ -12,13 +12,15 @@ provide-module config-yank %{
     }
   }
 
-  # Yank the current buffer path
+  # Yank the current buffer path to the default register and the clipboard
   define-command extra-yank-buffile %{
-    set-register p %val{buffile}
+    set-register dquote %val{buffile}
+    nop %sh{ printf '%s' "$kak_reg_dquote" | wl-copy >/dev/null 2>&1 }
   }
 
-  # Yank file path, line and column
+  # Yank file path, line and column to the default register and the clipboard
   define-command extra-yank-cursor %{
-    set-register '"' "%val{buffile} %val{cursor_line} %val{cursor_display_column}"
+    set-register dquote "%val{buffile} %val{cursor_line} %val{cursor_display_column}"
+    nop %sh{ printf '%s' "$kak_reg_dquote" | wl-copy >/dev/null 2>&1 }
   }
 }
