@@ -94,6 +94,10 @@ in
     pkgs.luajit
     kakouneKakeidoscope
 
+    # Formatters used by Neovim's Conform (resolved through PATH, not Mason).
+    pkgs.stylua
+    pkgs.shfmt
+
     inputs.popup-kak.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     pkgs-unstable.kakoune-lsp

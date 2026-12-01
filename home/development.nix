@@ -30,7 +30,6 @@
       pkgs-unstable.rust-analyzer
       pkgs-unstable.lua-language-server
       rustfmt
-      stylua
       lazygit
       tailwindcss-language-server
 

@@ -1,9 +1,15 @@
 return {
   {
     "mason-org/mason.nvim",
-    opts = {
+    opts = function(_, opts)
       -- Prefer Nix-managed executables over Mason's binaries.
-      PATH = "append",
-    },
+      opts.PATH = "append"
+
+      -- StyLua and shfmt come from Nix (home/editors.nix) on every host.
+      -- Mason's StyLua build can't run on NixOS.
+      opts.ensure_installed = vim.tbl_filter(function(tool)
+        return tool ~= "stylua" and tool ~= "shfmt"
+      end, opts.ensure_installed or {})
+    end,
   },
 }
