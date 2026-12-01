@@ -4,6 +4,21 @@ provide-module config-editing %{
   set-option global indentwidth 2
   set-option global scrolloff 2,2
 
+  # Tab inserts spaces in file buffers: each typed Tab is replaced by the
+  # spaces that reach the next indentwidth stop. Backspace is Kakoune's
+  # default (one character). Replaces smarttab.kak's `expandtab`, which did
+  # the same with softtabstop at its default of 0.
+  hook global BufOpenFile .* config-expandtab
+  hook global BufNewFile .* config-expandtab
+
+  define-command -hidden config-expandtab %{
+    set-option buffer aligntab false
+    remove-hooks buffer config-expandtab
+    hook -group config-expandtab buffer InsertChar \t %{
+      execute-keys -draft "h%opt{indentwidth}@"
+    }
+  }
+
   # Toggle line comments
   map global normal '#' ':comment-line<ret>' -docstring 'Toggle line comments'
 

@@ -7,42 +7,9 @@
 }:
 
 let
-  # Kakoune Lua support
-  luar = pkgs.kakouneUtils.buildKakounePluginFrom2Nix {
-    pname = "luar";
-    version = "2024-10-29";
-    src = pkgs.fetchFromGitHub {
-      owner = "gustavo-hms";
-      repo = "luar";
-      rev = "2f430316f8fc4d35db6c93165e2e77dc9f3d0450";
-      hash = "sha256-vHn/V3sfzaxaxF8OpA5jPEuPstOVwOiQrogdSGtT6X4=";
-    };
-  };
-
-  # Kakoune fuzzy finder
-  peneira = pkgs.kakouneUtils.buildKakounePluginFrom2Nix {
-    pname = "peneira";
-    version = "2024-10-29";
-    src = pkgs.fetchFromGitHub {
-      owner = "gustavo-hms";
-      repo = "peneira";
-      rev = "cd47a790f3cfce9e9dfeb7a1c4ed85433c906158";
-      hash = "sha256-sEyxtNu1VEsU7Txi02ZVJirwYL7GKBh2VI7SbyVht6c=";
-    };
-
-    postPatch = ''
-      # peneira-symbols needs Universal Ctags JSON output. Call it by store
-      # path instead of PATH, where `ctags` is Emacs ctags or missing.
-      substituteInPlace peneira.lua \
-        --replace-fail '"ctags --output-format=json' \
-          '"${pkgs.universal-ctags}/bin/ctags --output-format=json'
-
-      # This config adds window/number-lines from a WinCreate hook, but a
-      # picker window may lack it (e.g. already removed); don't abort over that.
-      substituteInPlace peneira.kak \
-        --replace-fail '    remove-highlighter window/number-lines' \
-          '    try %{ remove-highlighter window/number-lines }'
-    '';
+  # Kakoune wrapped with the plugins from ./kak/plugins.nix
+  kakoune = pkgs.kakoune.override {
+    plugins = builtins.attrValues (import ./kak/plugins.nix { inherit pkgs; });
   };
 
   # Kakeidoscope executable
@@ -75,21 +42,18 @@ in
     cp -r ${./kak}/. $out
     chmod -R u+w $out
 
-    # Standard Kakoune runtime
-    ln -s ${pkgs.kakoune}/share/kak/autoload/rc $out/autoload/rc
+    # Plugin definitions are Nix, not Kakoune config
+    rm $out/plugins.nix
 
-    # Luar and Peneira
-    ln -s ${luar}/share/kak/autoload/plugins/luar $out/autoload/luar
-    ln -s ${peneira}/share/kak/autoload/plugins/peneira $out/autoload/peneira
-
-    # Resolve hop-kak executable
-    substituteInPlace $out/autoload/user/hop.kak \
-      --replace-fail '@hop-kak@' '${pkgs.kakounePlugins.hop-kak}/share/kak/bin/hop-kak'
+    # A user autoload directory replaces the runtime one, so link the standard
+    # runtime scripts and the wrapper's plugins back in.
+    ln -s ${kakoune}/share/kak/autoload/rc $out/autoload/rc
+    ln -s ${kakoune}/share/kak/autoload/plugins $out/autoload/plugins
   '';
 
   home.packages = [
     pkgs.helix
-    pkgs.kakoune
+    kakoune
     # Used by Kakoune's filetype detection (rc/detection/file.kak).
     pkgs.file
     pkgs.python3

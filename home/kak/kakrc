@@ -24,10 +24,6 @@ require-module config-yank
 # AutoPairs
 enable-auto-pairs
 
-# SmartTab: spaces for indentation and alignment
-hook global BufOpenFile .* expandtab
-hook global BufNewFile .* expandtab
-
 # popup.kak
 evaluate-commands %sh{kak-popup init}
 
