@@ -26,7 +26,6 @@
     (with pkgs; [
       gh
       gnumake
-      pkgs-unstable.nil
       pkgs-unstable.rust-analyzer
       pkgs-unstable.lua-language-server
       rustfmt

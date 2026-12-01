@@ -98,6 +98,9 @@ in
     pkgs.stylua
     pkgs.shfmt
 
+    # Nix language server for Neovim and Kakoune.
+    pkgs-unstable.nil
+
     inputs.popup-kak.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     pkgs-unstable.kakoune-lsp
