@@ -32,6 +32,9 @@ hook global BufNewFile .* expandtab
 # popup.kak
 evaluate-commands %sh{kak-popup init}
 
+# Kakeidoscope rainbow brackets
+evaluate-commands %sh{kakeidoscope init}
+
 # Lua support and Peneira fuzzy finder
 require-module luar
 set-option global luar_interpreter luajit

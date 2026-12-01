@@ -55,7 +55,7 @@ let
     in
     pkgs.rustPlatform.buildRustPackage {
       pname = "kakeidoscope";
-      version = "1.0.0";
+      version = "1.0.0-unstable-2026-10-25";
 
       src = source;
 
