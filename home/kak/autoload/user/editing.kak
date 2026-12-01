@@ -15,18 +15,7 @@ provide-module config-editing %{
   # Matching delimiters
   add-highlighter global/matching show-matching -previous
 
-  # Selection contrast
-  set-face global PrimarySelection rgb:d3c6aa,rgb:475258
-  set-face global SecondarySelection rgb:d3c6aa,rgb:3d484d
-
-  # Highlight the current line number
-  set-face global LineNumberCursor rgb:a7c080,default+b
-
-  # Normal mode: cool cyan cursor
-  set-face global PrimaryCursor black,bright-cyan+F
-  set-face global PrimaryCursorEol black,bright-cyan
-
-  # Insert mode: warm yellow cursor
+  # Insert mode: warm yellow cursor (normal mode uses the colorscheme's cursor)
   hook global ModeChange (push|pop):.*:insert %{
     set-face window PrimaryCursor black,bright-yellow+F
     set-face window PrimaryCursorEol black,bright-yellow
@@ -44,12 +33,6 @@ provide-module config-editing %{
   # Highlight trailing whitespace
   set-face global TrailingWhitespace rgb:e67e80,rgb:3d484d
   add-highlighter global/trailing-whitespace regex \h+$ 0:TrailingWhitespace
-
-  # Status line
-  set-face global StatusLine rgb:d3c6aa,rgb:343f44
-  set-face global StatusLineMode rgb:2d353b,rgb:a7c080+b
-  set-face global StatusLineInfo rgb:d3c6aa,rgb:3d484d
-  set-face global StatusLineValue rgb:dbbc7f,rgb:343f44
 
   map global user c ':cursorcolumn<ret>' -docstring 'Toggle cursor column'
 }
