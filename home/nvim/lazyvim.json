@@ -1,6 +1,8 @@
 {
   "extras": [
-    "lazyvim.plugins.extras.lang.elixir"
+    "lazyvim.plugins.extras.lang.elixir",
+    "lazyvim.plugins.extras.lang.nushell",
+    "lazyvim.plugins.extras.lang.rust"
   ],
   "install_version": 8,
   "news": {
