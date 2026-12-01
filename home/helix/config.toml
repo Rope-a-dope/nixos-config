@@ -2,11 +2,8 @@ theme = "everforest_dark"
 
 [editor]
 line-number = "relative"
-mouse = true
 bufferline = "multiple"
 color-modes = true
-auto-pairs = true
-completion-trigger-len = 2
 true-color = true
 
 [editor.cursor-shape]
@@ -22,4 +19,3 @@ skip-levels = 1
 [editor.lsp]
 display-messages = true
 display-inlay-hints = true
-auto-signature-help = true
