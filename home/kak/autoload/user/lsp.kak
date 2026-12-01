@@ -24,6 +24,16 @@ provide-module config-lsp %{
     }
   }
 
+  # Nushell: kakoune-lsp has no default server; use Nushell's built-in one.
+  hook -group config-lsp-nu global BufSetOption filetype=nu %{
+    set-option buffer lsp_servers %{
+      [nu]
+      root_globs = [".git"]
+      command = "nu"
+      args = ["--lsp"]
+    }
+  }
+
   # Keybindings
   # Full kakoune-lsp mode: rename (R), format (f), diagnostics (e), symbols (s/S), ...
   map global user L ':enter-user-mode lsp<ret>' -docstring 'LSP commands'
