@@ -3,10 +3,22 @@ provide-module config-pickers %{
   declare-user-mode user-buffer
 
   map global user b ':enter-user-mode user-buffer<ret>' -docstring 'Buffer management'
-  map global user-buffer i ':info-buffers<ret>' -docstring 'Show buffer list'
-  map global user-buffer h ':buffer-first<ret>' -docstring 'First buffer'
-  map global user-buffer l ':buffer-last<ret>' -docstring 'Last buffer'
   map global user-buffer o ':buffer-only<ret>' -docstring 'Keep only current buffer'
+
+  # Delete every other buffer; modified buffers fail to delete and are kept.
+  define-command buffer-only -docstring 'Delete all saved buffers except the current one' %{
+    evaluate-commands %sh{
+      eval "set -- $kak_quoted_buflist"
+      for buf do
+        [ "$buf" = "$kak_bufname" ] && continue
+        printf "buffer-only-delete '%s'\n" "$(printf '%s' "$buf" | sed "s/'/''/g")"
+      done
+    }
+  }
+
+  define-command -hidden -params 1 buffer-only-delete %{
+    try %{ delete-buffer %arg{1} }
+  }
 
   # Fuzzy buffer picker
   define-command buffer-picker %{
