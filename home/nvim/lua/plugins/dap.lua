@@ -54,46 +54,38 @@ return {
       local dap = require("dap")
       local dapui = require("dapui")
 
-      -- Configure Elixir debugging only when ElixirLS is installed.
-      local elixir_ls = vim.fn.exepath("elixir-ls")
+      -- Configure Elixir debugging only when the ElixirLS Nix wrapper is
+      -- installed. It sets ELS_LOCAL=1, so the Nix build is used instead of
+      -- Mix.install fetching ElixirLS from GitHub.
+      if vim.fn.executable("elixir-debug-adapter") == 1 then
+        dap.adapters.mix_task = {
+          type = "executable",
+          command = "elixir-debug-adapter",
+          args = {},
+        }
 
-      if elixir_ls ~= "" then
-        local elixir_ls_dir =
-          vim.fn.fnamemodify(vim.fn.resolve(elixir_ls), ":h:h")
-
-        local debug_adapter =
-          elixir_ls_dir .. "/scripts/debug_adapter.sh"
-
-        if vim.fn.executable(debug_adapter) == 1 then
-          dap.adapters.mix_task = {
-            type = "executable",
-            command = debug_adapter,
-            args = {},
-          }
-
-          dap.configurations.elixir = {
-            {
-              type = "mix_task",
-              name = "Elixir: mix test",
-              request = "launch",
-              task = "test",
-              taskArgs = { "--trace" },
-              startApps = true,
-              projectDir = "${workspaceFolder}",
-              requireFiles = {
-                "test/**/test_helper.exs",
-                "test/**/*_test.exs",
-              },
+        dap.configurations.elixir = {
+          {
+            type = "mix_task",
+            name = "Elixir: mix test",
+            request = "launch",
+            task = "test",
+            taskArgs = { "--trace" },
+            startApps = true,
+            projectDir = "${workspaceFolder}",
+            requireFiles = {
+              "test/**/test_helper.exs",
+              "test/**/*_test.exs",
             },
-            {
-              type = "mix_task",
-              name = "Phoenix: phx.server",
-              request = "launch",
-              task = "phx.server",
-              projectDir = "${workspaceFolder}",
-            },
-          }
-        end
+          },
+          {
+            type = "mix_task",
+            name = "Phoenix: phx.server",
+            request = "launch",
+            task = "phx.server",
+            projectDir = "${workspaceFolder}",
+          },
+        }
       end
 
       dapui.setup()
