@@ -12,7 +12,7 @@ return {
   },
   {
     "mbbill/desertEx",
-    lazy = false,
+    lazy = true,
   },
   {
     "neanias/everforest-nvim",
@@ -27,10 +27,12 @@ return {
   },
   {
     "rebelot/kanagawa.nvim",
+    lazy = true,
     opts = { theme = "wave" },
   },
   {
     "uhs-robert/oasis.nvim",
+    lazy = true,
   },
   {
     "folke/tokyonight.nvim",
@@ -38,5 +40,6 @@ return {
   },
   {
     "phha/zenburn.nvim",
+    lazy = true,
   },
 }
