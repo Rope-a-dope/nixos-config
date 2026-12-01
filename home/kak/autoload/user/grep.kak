@@ -1,5 +1,5 @@
 provide-module config-grep %{
-  map global user / ':grep ' -docstring 'Grep'
+  map global user / ':live-grep<ret>' -docstring 'Live project grep'
 
   # Better :grep!
   set-option global grepcmd 'rg --column --smart-case --sort path'
