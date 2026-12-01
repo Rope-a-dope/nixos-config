@@ -86,7 +86,6 @@
       bat
       eza
       fd
-      fzf
       tmux
       ripgrep
       dust

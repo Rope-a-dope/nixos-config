@@ -32,6 +32,7 @@
       lazygit
       tailwindcss-language-server
 
+      # services.emacs runs the daemon but does not put emacs/emacsclient on PATH.
       emacs-pgtk
       discount
       shellcheck

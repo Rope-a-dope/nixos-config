@@ -2,9 +2,7 @@
 
 {
   flake.nixosModules.postgresql = { pkgs-unstable, ... }: {
-    services.postgresql.package = pkgs-unstable.postgresql_19.withPackages (ps: [
-      ps.pgvector
-      ps.vectorchord
-    ]);
+    # pgvector and vectorchord are added by the Immich module.
+    services.postgresql.package = pkgs-unstable.postgresql_19;
   };
 }

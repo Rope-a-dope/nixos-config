@@ -11,7 +11,8 @@
 
     services.adguardhome = {
       enable = true;
-      openFirewall = true;
+      # The web UI is reached through Caddy; DNS (53) is opened below.
+      openFirewall = false;
       mutableSettings = true;
     };
 

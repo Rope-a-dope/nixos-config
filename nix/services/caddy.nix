@@ -9,9 +9,6 @@
     {
       services.caddy = {
         enable = true;
-        user = "caddy";
-        group = "caddy";
-        dataDir = "/var/lib/caddy";
 
         extraConfig = ''
           adguard.home.arpa {
@@ -52,15 +49,6 @@
             }
           }
         '';
-      };
-
-      users.groups.caddy = { };
-
-      users.users.caddy = {
-        isSystemUser = true;
-        group = "caddy";
-        home = "/var/lib/caddy";
-        createHome = true;
       };
 
       networking.firewall.allowedTCPPorts = [

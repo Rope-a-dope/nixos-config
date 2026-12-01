@@ -70,6 +70,12 @@ in
     # Formatters used by Neovim's Conform (resolved through PATH, not Mason).
     pkgs.stylua
     pkgs.shfmt
+    # Nix formatter, used by Conform, Helix, and nil in Kakoune.
+    pkgs.nixfmt
+
+    # Neovim's tree-sitter parsers are compiled locally.
+    pkgs.gcc
+    pkgs.tree-sitter
 
     # Nix language server for Neovim and Kakoune.
     pkgs-unstable.nil

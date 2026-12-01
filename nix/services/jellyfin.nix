@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  flake.nixosModules.jellyfin = { pkgs, ... }: {
+  flake.nixosModules.jellyfin = { ... }: {
     services.jellyfin = {
       enable = true;
       openFirewall = true;
@@ -14,13 +14,6 @@
         type = "vaapi";
         device = "/dev/dri/renderD128";
       };
-    };
-
-    hardware.graphics = {
-      enable = true;
-      extraPackages = [
-        pkgs.intel-media-driver
-      ];
     };
 
     users.users.jellyfin.extraGroups = [

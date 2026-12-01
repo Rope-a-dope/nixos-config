@@ -14,6 +14,8 @@
         tailscale
       ];
 
+      # Unfree packages are allowed everywhere, from both package sets.
+      nixpkgs.config.allowUnfree = true;
       _module.args.pkgs-unstable = import inputs.nixpkgs-unstable {
         system = pkgs.stdenv.hostPlatform.system;
         config.allowUnfree = true;

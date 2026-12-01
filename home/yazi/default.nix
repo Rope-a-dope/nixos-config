@@ -13,7 +13,6 @@
         ouch
         rich-preview
         smart-filter
-        sshfs
         ;
 
       git = {
