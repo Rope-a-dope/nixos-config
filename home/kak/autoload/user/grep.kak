@@ -4,6 +4,6 @@ provide-module config-grep %{
   # Better :grep!
   set-option global grepcmd 'rg --column --smart-case --sort path'
 
-  map global goto p ':grep-previous-match<ret>' -docstring 'Grep previous match'
-  map global goto n ':grep-next-match<ret>' -docstring 'Grep next match'
+  map global goto p '<esc>:grep-previous-match<ret>' -docstring 'Grep previous match'
+  map global goto n '<esc>:grep-next-match<ret>' -docstring 'Grep next match'
 }
