@@ -12,6 +12,7 @@ formatter = { command = "mix", args = ["format", "--stdin-filename", "%{buffer_n
 
 [[language]]
 name = "nix"
+language-servers = ["nil"]
 auto-format = true
 formatter = { command = "nixfmt" }
 

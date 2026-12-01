@@ -29,6 +29,10 @@ in
   # https://git.sr.ht/~hadronized/hop.kak (binary only: share/kak/bin/hop-kak)
   inherit (pkgs.kakounePlugins) hop-kak;
 
+  # https://github.com/occivink/kakoune-vertical-selection
+  # Needed by kakoune-text-objects' `v` (vertical selection) object.
+  inherit (pkgs.kakounePlugins) kakoune-vertical-selection;
+
   # --- Pinned upstream ------------------------------------------------------
 
   # Lua scripting support (used by Peneira)

@@ -2,7 +2,6 @@
   config,
   pkgs,
   pkgs-unstable,
-  inputs,
   ...
 }:
 
@@ -79,8 +78,6 @@ in
 
     # Nix language server for Neovim and Kakoune.
     pkgs-unstable.nil
-
-    inputs.popup-kak.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     pkgs-unstable.kakoune-lsp
   ];

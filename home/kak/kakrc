@@ -4,7 +4,6 @@ require-module config-directory
 require-module config-editing
 require-module config-email
 require-module config-expand
-require-module config-flirt
 require-module config-git
 require-module config-grep
 require-module config-harpoon
@@ -24,8 +23,8 @@ require-module config-yank
 # AutoPairs
 enable-auto-pairs
 
-# popup.kak
-evaluate-commands %sh{kak-popup init}
+# Vertical selection (used by text-objects' `v` object)
+require-module vertical-selection
 
 # Kakeidoscope rainbow brackets
 evaluate-commands %sh{kakeidoscope init}

@@ -21,12 +21,6 @@
     noctalia.url = "github:noctalia-dev/noctalia";
     noctalia.inputs.nixpkgs.follows = "nixpkgs";
 
-    # Kakoune popup support
-    popup-kak = {
-      url = "github:enricozb/popup.kak";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     claude-plugins-official = {
       url = "github:anthropics/claude-plugins-official";
       flake = false;
