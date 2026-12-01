@@ -10,6 +10,7 @@
       cosmicDesktop
       niriDesktop
       fcitx5
+      localCa
     ];
 
     boot.loader.systemd-boot.configurationLimit = 3;
