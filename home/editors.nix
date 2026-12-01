@@ -89,6 +89,7 @@ in
 
   home.packages = [
     pkgs.helix
+    pkgs.kakoune
     pkgs.python3
     pkgs.luajit
     kakouneKakeidoscope

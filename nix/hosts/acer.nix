@@ -14,7 +14,6 @@
       inputs.self.nixosModules.sops
       inputs.self.nixosModules.sharedPackages
       inputs.self.nixosModules.podman
-      inputs.self.nixosModules.kakouneEditor
       inputs.self.nixosModules.desktopPackages
       inputs.self.nixosModules.cosmicDesktop
       inputs.self.nixosModules.niriDesktop

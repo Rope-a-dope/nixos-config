@@ -13,7 +13,6 @@
       inputs.self.nixosModules.base
       inputs.self.nixosModules.sops
       inputs.self.nixosModules.sharedPackages
-      inputs.self.nixosModules.kakouneEditor
       inputs.self.nixosModules.adguardhome
       inputs.self.nixosModules.caddy
       inputs.self.nixosModules.immich
