@@ -1,8 +1,4 @@
 provide-module config-pickers %{
-  # Find file with fzf
-  map global user f ':popup --title Find-file --kak-script %{edit %opt{popup_output}} -- fish -c "command find . -type f | fzf"<ret>' \
-  -docstring 'Find file with fzf'
-
   # Buffer management
   declare-user-mode user-buffer
 
@@ -28,7 +24,7 @@ provide-module config-pickers %{
   map global user-buffer r ':rename-buffer ' -docstring 'Rename buffer'
 
   # Peneira file and navigation pickers
-  map global user F ':peneira-files<ret>' -docstring 'Find file with Peneira'
+  map global user f ':peneira-files<ret>' -docstring 'Find file with Peneira'
   map global user l ':peneira-lines<ret>' -docstring 'Find line in current buffer'
   map global user S ':peneira-symbols<ret>' -docstring 'Find symbol in current buffer'
 }
