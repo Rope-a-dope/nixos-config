@@ -4,6 +4,7 @@ require-module config-directory
 require-module config-editing
 require-module config-email
 require-module config-expand
+require-module config-format
 require-module config-git
 require-module config-grep
 require-module config-harpoon
