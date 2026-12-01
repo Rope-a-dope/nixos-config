@@ -37,8 +37,8 @@ let
         --replace-fail '"ctags --output-format=json' \
           '"${pkgs.universal-ctags}/bin/ctags --output-format=json'
 
-      # New picker windows may not have window/number-lines yet (this config
-      # adds it from a WinSetOption hook); don't abort the picker over that.
+      # This config adds window/number-lines from a WinCreate hook, but a
+      # picker window may lack it (e.g. already removed); don't abort over that.
       substituteInPlace peneira.kak \
         --replace-fail '    remove-highlighter window/number-lines' \
           '    try %{ remove-highlighter window/number-lines }'

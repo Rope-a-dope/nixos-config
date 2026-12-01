@@ -8,10 +8,7 @@ provide-module config-editing %{
   map global normal '#' ':comment-line<ret>' -docstring 'Toggle line comments'
 
   # Line numbers: absolute on cursor line, relative elsewhere
-  hook global WinSetOption .* %{
-    try %{
-      remove-highlighter window/number-lines
-    }
+  hook global WinCreate .* %{
     add-highlighter window/number-lines number-lines -relative -hlcursor -separator " "
   }
 
