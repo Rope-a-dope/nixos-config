@@ -43,3 +43,13 @@ set-face global Label             "rgb:e67e80"
 set-face global DiagnosticError   "rgb:e67e80"
 set-face global DiagnosticWarning "rgb:dbbc7f"
 set-face global DiagnosticInfo    "rgb:7fbbb3"
+
+# Faces and options defined by this config and its plugins
+set-face global TrailingWhitespace "rgb:e67e80,rgb:3d484d"
+set-face global SearchMatch       "rgb:2d353b,rgb:dbbc7f+b"
+set-face global PhantomSelection  "rgb:2d353b,rgb:a7c080+F"
+set-face global crosshairs_column "default,rgb:3d484d"
+try %{
+  set-option global kakeidoscope_faces \
+    rgb:e67e80 rgb:dbbc7f rgb:a7c080 rgb:7fbbb3 rgb:83c092 rgb:d699b6
+}

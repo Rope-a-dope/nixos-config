@@ -42,8 +42,4 @@ require-module peneira
 # Theme
 colorscheme everforest
 
-set-face global crosshairs_column default,rgb:3d484d
-set-option global kakeidoscope_faces \
-  rgb:e67e80 rgb:dbbc7f rgb:a7c080 rgb:7fbbb3 rgb:83c092 rgb:d699b6
-
 hook global WinCreate .* kakeidoscope-enable-window

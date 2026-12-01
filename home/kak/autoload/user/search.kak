@@ -1,6 +1,6 @@
 provide-module config-search %{
-  # Search match highlighting
-  set-face global SearchMatch rgb:2d353b,rgb:dbbc7f+b
+  # Search match highlighting (colour-neutral fallback; colorschemes may override it)
+  set-face global SearchMatch +r
   add-highlighter global/search dynregex '%reg{/}' 0:SearchMatch
 
   # Clear search highlighting

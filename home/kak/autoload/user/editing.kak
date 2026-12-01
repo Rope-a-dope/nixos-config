@@ -31,7 +31,8 @@ provide-module config-editing %{
   add-highlighter global/whitespace show-whitespaces -spc " " -tab "" -lf "" -nbsp ""
 
   # Highlight trailing whitespace
-  set-face global TrailingWhitespace rgb:e67e80,rgb:3d484d
+  # Colour-neutral fallback; colorschemes may override it
+  set-face global TrailingWhitespace Error
   add-highlighter global/trailing-whitespace regex \h+$ 0:TrailingWhitespace
 
   map global user c ':cursorcolumn<ret>' -docstring 'Toggle cursor column'

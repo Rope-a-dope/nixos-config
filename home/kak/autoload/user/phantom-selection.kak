@@ -22,7 +22,4 @@ provide-module config-phantom-selection %{
 
   map global phantom-selection c ':phantom-selection-clear<ret>' \
     -docstring 'Clear phantom selections'
-
-  # Everforest-compatible highlight
-  set-face global PhantomSelection rgb:2d353b,rgb:a7c080+F
 }
