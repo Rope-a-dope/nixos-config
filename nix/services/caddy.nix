@@ -17,6 +17,12 @@
             reverse_proxy 127.0.0.1:3000
           }
 
+          homepage.home.arpa {
+            bind ${lan}
+            tls internal
+            reverse_proxy 127.0.0.1:3001
+          }
+
           immich.home.arpa {
             bind ${lan}
             tls internal

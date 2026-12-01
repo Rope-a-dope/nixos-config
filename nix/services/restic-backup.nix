@@ -8,7 +8,7 @@
     };
 
     services.restic.backups.server = {
-      repository = "/mnt/Backup/Backups/Immich";
+      repository = "/mnt/Backup/Backups/restic";
       passwordFile = config.sops.secrets."restic-repository-password".path;
       initialize = true;
 

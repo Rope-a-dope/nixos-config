@@ -1,12 +1,13 @@
 { ... }:
 
 {
-  flake.nixosModules.homepage = { config, ... }: {
+  flake.nixosModules.homepage = { ... }: {
     services.homepage-dashboard = {
       enable = true;
       listenPort = 3001;
-      openFirewall = true;
-      allowedHosts = "homepage.home.arpa,${config.my.lan.address}:3001";
+      # Reached through Caddy at https://homepage.home.arpa.
+      openFirewall = false;
+      allowedHosts = "homepage.home.arpa";
 
       settings = {
         title = "Beelink";
