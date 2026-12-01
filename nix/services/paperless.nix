@@ -20,7 +20,7 @@
       };
     };
 
-    systemd.services.paperless-web= {
+    systemd.services.paperless-web = {
       requires = [ "mnt-Backup.mount" ];
       after = [ "mnt-Backup.mount" ];
     };

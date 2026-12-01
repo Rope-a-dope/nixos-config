@@ -7,7 +7,10 @@
     exec = "${pkgs-unstable.zathura}/bin/zathura %f";
     terminal = false;
     type = "Application";
-    categories = [ "Office" "Viewer" ];
+    categories = [
+      "Office"
+      "Viewer"
+    ];
     mimeType = [ "application/pdf" ];
   };
 }

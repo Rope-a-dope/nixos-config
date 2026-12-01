@@ -2,7 +2,7 @@
 
 {
   flake.nixosModules.adguardhome = { ... }: {
-    users.groups.adguardhome = {};
+    users.groups.adguardhome = { };
 
     users.users.adguardhome = {
       isSystemUser = true;
