@@ -42,7 +42,6 @@
 
       inotify-tools
       nodejs
-      kakounePlugins.hop-kak
     ])
     ++ (with pkgs-unstable.beam29Packages; [
       erlang
