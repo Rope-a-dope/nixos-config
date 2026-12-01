@@ -18,7 +18,7 @@
       paperless
       postgresql
       qbittorrent
-      resticBackup
+      restic
 
       (
         { config, ... }:

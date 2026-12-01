@@ -1,7 +1,7 @@
 { ... }:
 
 {
-  flake.nixosModules.resticBackup = { config, pkgs, ... }: {
+  flake.nixosModules.restic = { config, pkgs, ... }: {
     sops.secrets."restic-repository-password" = {
       sopsFile = ../../secrets/secrets.yaml;
       key = "restic/repository_password";
