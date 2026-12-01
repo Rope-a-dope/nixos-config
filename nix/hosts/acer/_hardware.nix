@@ -1,0 +1,32 @@
+# Acer hardware not covered by the generated hardware-configuration.
+{ ... }:
+
+{
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.efi.canTouchEfiVariables = true;
+
+  swapDevices = [
+    {
+      device = "/swapfile";
+      size = 16 * 1024;
+    }
+  ];
+
+  nixpkgs.config.allowUnfree = true;
+
+  hardware.graphics.enable = true;
+
+  services.xserver.videoDrivers = [ "nvidia" ];
+
+  hardware.nvidia = {
+    branch = "legacy_580";
+    open = false;
+    modesetting.enable = true;
+  };
+
+  fileSystems."/mnt/smallv" = {
+    device = "/dev/disk/by-uuid/02510a50-01b0-462c-a1a3-736a40674b5e";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
+}

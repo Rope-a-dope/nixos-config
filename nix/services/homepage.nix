@@ -1,12 +1,12 @@
 { ... }:
 
 {
-  flake.nixosModules.homepage = { ... }: {
+  flake.nixosModules.homepage = { config, ... }: {
     services.homepage-dashboard = {
       enable = true;
       listenPort = 3001;
       openFirewall = true;
-      allowedHosts = "homepage.home.arpa,192.168.68.133:3001";
+      allowedHosts = "homepage.home.arpa,${config.my.lan.address}:3001";
 
       settings = {
         title = "Beelink";

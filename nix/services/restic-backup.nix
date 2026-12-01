@@ -2,12 +2,17 @@
 
 {
   flake.nixosModules.resticBackup = { config, pkgs, ... }: {
+    sops.secrets."restic-repository-password" = {
+      sopsFile = ../../secrets/secrets.yaml;
+      key = "restic/repository_password";
+    };
+
     services.restic.backups.server = {
       package = pkgs.restic;
       user = "root";
 
       repository = "/mnt/Backup/Backups/Immich";
-      passwordFile = "/run/secrets/restic-repository-password";
+      passwordFile = config.sops.secrets."restic-repository-password".path;
       initialize = true;
 
       paths = [
