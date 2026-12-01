@@ -1,0 +1,24 @@
+Fix a crash when copy-assigning a 23-byte un-owned (NoCopy) String.
+
+String::Data::operator= copied size+1 bytes, assuming a NUL terminator at
+the end of the source. A NoCopy string (e.g. a %-quoted command argument)
+is not terminated there, so for a 23-byte string the next byte overwrote
+the short string's remaining_size; a non-ASCII byte also flipped the long
+mode bit, turning the content into a bogus heap pointer.
+
+Upstream report: https://github.com/mawww/kakoune/issues/5593
+
+--- a/src/string.cc
++++ b/src/string.cc
+@@ -37,8 +37,10 @@ String::Data& String::Data::operator=(const Data& other)
+ 
+     const size_t new_size = other.size();
+     reserve<false>(new_size);
+-    memcpy(data(), other.data(), new_size+1);
++    memcpy(data(), other.data(), new_size);
+     set_size(new_size);
++    if (is_long() or new_size != Short::capacity) // otherwise remaining_size is the terminator
++        data()[new_size] = 0;
+ 
+     return *this;
+ }

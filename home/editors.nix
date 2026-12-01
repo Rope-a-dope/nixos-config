@@ -8,9 +8,16 @@
 
 let
   # Kakoune wrapped with the plugins from ./kak/plugins.nix
-  kakoune = pkgs.kakoune.override {
+  kakoune = pkgs.wrapKakoune kakouneUnwrapped {
     plugins = builtins.attrValues (import ./kak/plugins.nix { inherit pkgs; });
   };
+
+  # Fixes a segfault that Peneira triggers when a filtered candidate list is
+  # exactly 23 bytes: https://github.com/mawww/kakoune/issues/5593
+  # Remove once a Kakoune release includes the fix (this builds from source).
+  kakouneUnwrapped = pkgs.kakoune-unwrapped.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [ ./patches/kakoune-string-assign-overflow.patch ];
+  });
 
   # Kakeidoscope executable
   kakouneKakeidoscope =
