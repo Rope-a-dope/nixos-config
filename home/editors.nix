@@ -1,7 +1,6 @@
 {
   config,
   pkgs,
-  pkgs-unstable,
   ...
 }:
 
@@ -77,8 +76,8 @@ in
     pkgs.tree-sitter
 
     # Nix language server for Neovim and Kakoune.
-    pkgs-unstable.nil
+    pkgs.nil
 
-    pkgs-unstable.kakoune-lsp
+    pkgs.kakoune-lsp
   ];
 }

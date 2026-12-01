@@ -15,7 +15,6 @@ in
       config,
       lib,
       pkgs,
-      pkgs-unstable,
       ...
     }:
     {
@@ -42,7 +41,7 @@ in
         home-manager.useGlobalPkgs = true;
         home-manager.useUserPackages = true;
         home-manager.extraSpecialArgs = {
-          inherit inputs pkgs-unstable;
+          inherit inputs;
         };
         home-manager.users.smallv = {
           imports = [

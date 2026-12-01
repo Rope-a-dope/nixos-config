@@ -1,7 +1,6 @@
 {
   config,
   pkgs,
-  pkgs-unstable,
   ...
 }:
 {
@@ -26,8 +25,8 @@
     (with pkgs; [
       gh
       gnumake
-      pkgs-unstable.rust-analyzer
-      pkgs-unstable.lua-language-server
+      rust-analyzer
+      lua-language-server
       rustfmt
       lazygit
       tailwindcss-language-server
@@ -42,7 +41,7 @@
       inotify-tools
       nodejs
     ])
-    ++ (with pkgs-unstable.beam29Packages; [
+    ++ (with pkgs.beam29Packages; [
       erlang
       elixir_1_20
       (elixir-ls.override {

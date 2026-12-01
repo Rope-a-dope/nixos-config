@@ -1,11 +1,12 @@
-{ config, inputs, ... }:
+{ config, ... }:
 
 {
   # Every host: account, Nix, SSH, locale, and the services all machines run.
   flake.nixosModules.base =
-    { pkgs, ... }:
+    { ... }:
     {
       imports = with config.flake.nixosModules; [
+        unstableOverlay
         userSmallv
         sops
         sharedPackages
@@ -14,12 +15,8 @@
         tailscale
       ];
 
-      # Unfree packages are allowed everywhere, from both package sets.
+      # Unfree packages are allowed everywhere (nix/overlays/unstable.nix allows them too).
       nixpkgs.config.allowUnfree = true;
-      _module.args.pkgs-unstable = import inputs.nixpkgs-unstable {
-        system = pkgs.stdenv.hostPlatform.system;
-        config.allowUnfree = true;
-      };
 
       # Nix
       nix.settings.experimental-features = [

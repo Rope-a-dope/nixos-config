@@ -1,13 +1,13 @@
-{ pkgs, pkgs-unstable, ... }:
+{ pkgs, ... }:
 
 {
   programs.yazi = {
     enable = true;
     enableFishIntegration = true;
-    package = pkgs-unstable.yazi;
+    package = pkgs.yazi;
 
     plugins = {
-      inherit (pkgs-unstable.yaziPlugins)
+      inherit (pkgs.yaziPlugins)
         bookmarks
         bypass
         ouch
@@ -16,12 +16,12 @@
         ;
 
       git = {
-        package = pkgs-unstable.yaziPlugins.git;
+        package = pkgs.yaziPlugins.git;
         setup = true;
       };
 
       githead = {
-        package = pkgs-unstable.yaziPlugins.githead;
+        package = pkgs.yaziPlugins.githead;
         setup = true;
       };
     };

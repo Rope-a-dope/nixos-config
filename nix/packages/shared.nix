@@ -2,7 +2,7 @@
 
 {
   flake.nixosModules.sharedPackages =
-    { pkgs, pkgs-unstable, ... }:
+    { pkgs, ... }:
     {
       programs.fish.enable = true;
 
@@ -11,7 +11,7 @@
         fastfetch
         flirt
         moreutils
-        pkgs-unstable.neovim
+        neovim
       ];
 
       # Neovim is the default editor for every shell (overrides NixOS's mkDefault "nano").

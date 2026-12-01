@@ -1,9 +1,9 @@
-{ inputs, pkgs-unstable, ... }:
+{ inputs, pkgs, ... }:
 
 {
   programs.claude-code = {
     enable = true;
-    package = pkgs-unstable.claude-code;
+    package = pkgs.claude-code;
 
     # Named after each plugin's own manifest name, so the plugin directories
     # keep stable, readable names.

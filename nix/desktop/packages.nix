@@ -1,10 +1,10 @@
 { ... }:
 
 {
-  flake.nixosModules.desktopPackages = { pkgs, pkgs-unstable, ... }: {
+  flake.nixosModules.desktopPackages = { pkgs, ... }: {
     environment.systemPackages = with pkgs; [
-      pkgs-unstable.brave-origin
-      pkgs-unstable.tailwindcss_4
+      brave-origin
+      tailwindcss_4
       mpv
       qimgv
       gthumb

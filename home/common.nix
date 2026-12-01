@@ -1,7 +1,6 @@
 {
   config,
   pkgs,
-  pkgs-unstable,
   inputs,
   ...
 }:
@@ -57,13 +56,13 @@
   programs.atuin = {
     enable = true;
     enableFishIntegration = true;
-    package = pkgs-unstable.atuin;
+    package = pkgs.atuin;
   };
 
   programs.starship = {
     enable = true;
     enableFishIntegration = true;
-    package = pkgs-unstable.starship;
+    package = pkgs.starship;
   };
 
   programs.zoxide = {
@@ -80,7 +79,7 @@
 
   programs.nushell = {
     enable = true;
-    package = pkgs-unstable.nushell;
+    package = pkgs.nushell;
     # Keep the pre-26.11 default.
     loadSessionVariables = false;
   };
@@ -98,6 +97,6 @@
       yq-go
     ])
     ++ [
-      pkgs-unstable.ncdu
+      pkgs.ncdu
     ];
 }
