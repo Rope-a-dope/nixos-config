@@ -18,6 +18,9 @@
     client.enable = true;
   };
 
+  # Target profile for converting Display P3 (and other tagged) photos to sRGB.
+  home.sessionVariables.SRGB_ICC = "${pkgs.colord}/share/color/icc/colord/sRGB.icc";
+
   programs.fish.interactiveShellInit = ''
     fish_add_path $HOME/.config/emacs/bin
   '';
@@ -40,6 +43,11 @@
 
       inotify-tools
       nodejs
+
+      # Photo exports for outside_inside (tools/media/export): resize, sRGB
+      # conversion and metadata stripping, then a metadata check.
+      imagemagick
+      exiftool
     ])
     ++ (with pkgs.beam29Packages; [
       (elixir-ls.override {
