@@ -13,7 +13,9 @@ new_window_follow_ssh = true
 daemon = true
 tiled = true
 layout = "bsp"
-open_default_window = false
+# Start new sessions with a pane. The daemon drops a saved session with no
+# panes when it restores after a reboot.
+open_default_window = true
 
 [agents]
 enabled = true
