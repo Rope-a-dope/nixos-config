@@ -17,6 +17,24 @@ let
     patches = (old.patches or [ ]) ++ [ ./patches/kakoune-string-assign-overflow.patch ];
   });
 
+  # kak-tree-sitter config pointing every language at Helix's prebuilt
+  # grammars, so nothing is fetched or compiled (no `ktsctl`). The queries are
+  # Helix's too, copied with their `; inherits:` lines expanded.
+  kakTreeSitterConfig =
+    pkgs.runCommand "kak-tree-sitter-config"
+      {
+        nativeBuildInputs = [
+          pkgs.kak-tree-sitter
+          pkgs.python3
+        ];
+      }
+      ''
+        ktsctl default-config > default.toml
+        mkdir $out
+        python3 -I ${./kak-tree-sitter/config.py} default.toml ${pkgs.helix.runtime} $out/queries \
+          > $out/config.toml
+      '';
+
   # Kakeidoscope executable
   kakouneKakeidoscope =
     let
@@ -56,9 +74,13 @@ in
     ln -s ${kakoune}/share/kak/autoload/plugins $out/autoload/plugins
   '';
 
+  xdg.configFile."kak-tree-sitter/config.toml".source = "${kakTreeSitterConfig}/config.toml";
+
   home.packages = [
     pkgs.helix
     kakoune
+    # Tree-sitter highlighting server for Kakoune (started from kakrc).
+    pkgs.kak-tree-sitter
     # Used by Kakoune's filetype detection (rc/detection/file.kak).
     pkgs.file
     pkgs.python3
