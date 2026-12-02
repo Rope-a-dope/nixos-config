@@ -13,6 +13,13 @@
   programs.noctalia = {
     enable = true;
     systemd.enable = true;
+
+    # Show the bar only on empty workspaces. It never reserves space, so
+    # windows always use the full height.
+    settings.bar.default = {
+      smart_auto_hide = true;
+      reserve_space = false;
+    };
   };
 
   xdg.configFile."niri/config.kdl".source = ./niri-config.kdl;
