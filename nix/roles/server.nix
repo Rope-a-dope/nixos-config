@@ -16,6 +16,10 @@
       # keeps running when the laptop sleeps or its connection drops.
       environment.systemPackages = [ pkgs.tuios ];
 
+      # Phoenix apps hosted here are built here, so a release's bundled
+      # Erlang links against this machine's Nix store.
+      home-manager.users.smallv.imports = [ ../../home/beam.nix ];
+
       # Run the TUIOS daemon from boot, without anyone logged in. This is the
       # unit `tuios daemon install-service` writes, under the same name.
       # `tuios daemon service-status` still reports it as not installed: it

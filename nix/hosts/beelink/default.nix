@@ -15,6 +15,7 @@
       homepage
       immich
       jellyfin
+      outsideInside
       paperless
       postgresql
       qbittorrent

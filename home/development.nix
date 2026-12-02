@@ -5,6 +5,7 @@
 }:
 {
   imports = [
+    ./beam.nix
     ./claude-code.nix
   ];
 
@@ -24,7 +25,6 @@
   home.packages =
     (with pkgs; [
       gh
-      gnumake
       rust-analyzer
       lua-language-server
       rustfmt
@@ -42,12 +42,8 @@
       nodejs
     ])
     ++ (with pkgs.beam29Packages; [
-      erlang
-      elixir_1_20
       (elixir-ls.override {
         elixir = elixir_1_20;
       })
-      hex
-      rebar3
     ]);
 }

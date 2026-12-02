@@ -205,6 +205,13 @@
                 description = "PDF tools";
               };
             }
+            {
+              "outside_inside" = {
+                icon = "mdi-web";
+                href = "https://outside-inside.home.arpa";
+                description = "Personal site (LAN preview)";
+              };
+            }
           ];
         }
 
