@@ -47,6 +47,12 @@
             reverse_proxy 127.0.0.1:8080
           }
 
+          stirling-pdf.home.arpa {
+            bind ${lan}
+            tls internal
+            reverse_proxy 127.0.0.1:8085
+          }
+
           syncthing.home.arpa {
             bind ${lan}
             tls internal

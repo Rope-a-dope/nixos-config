@@ -19,6 +19,7 @@
       postgresql
       qbittorrent
       restic
+      stirlingPdf
 
       (
         { config, ... }:

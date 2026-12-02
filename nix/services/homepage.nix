@@ -198,6 +198,13 @@
                 description = "Document management";
               };
             }
+            {
+              "Stirling PDF" = {
+                icon = "mdi-file-pdf-box";
+                href = "https://stirling-pdf.home.arpa";
+                description = "PDF tools";
+              };
+            }
           ];
         }
 
