@@ -89,7 +89,6 @@
       bat
       eza
       fd
-      tmux
       ripgrep
       dust
       procs

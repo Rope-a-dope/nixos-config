@@ -17,3 +17,20 @@ open_default_window = false
 
 [agents]
 enabled = true
+
+# Machines to open sessions on with `tuios attach --host NAME`.
+[hosts.beelink]
+addr = "beelink"
+
+# Give these keys back to the program in the pane. The command palette stays
+# on the prefix (ctrl+b), and window mode still moves between panes.
+[keybindings.global]
+command_palette = []  # ctrl+p: history in fish and IEx
+
+[keybindings.terminal_mode]
+terminal_focus_left = []   # alt+left: fish word/directory movement
+terminal_focus_right = []  # alt+right
+
+[keybindings.gui]
+terminal_focus_left = []
+terminal_focus_right = []
