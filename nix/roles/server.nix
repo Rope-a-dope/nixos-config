@@ -17,8 +17,10 @@
       environment.systemPackages = [ pkgs.tuios ];
 
       # Run the TUIOS daemon from boot, without anyone logged in. This is the
-      # unit `tuios daemon install-service` writes, kept under that name so
-      # `tuios daemon service-status` recognizes it.
+      # unit `tuios daemon install-service` writes, under the same name.
+      # `tuios daemon service-status` still reports it as not installed: it
+      # only looks in ~/.config/systemd/user, not /etc/systemd/user. Check it
+      # with `systemctl --user status tuios-daemon` instead.
       users.users.smallv.linger = true;
       systemd.user.services.tuios-daemon = {
         description = "TUIOS daemon (tuios-daemon)";
