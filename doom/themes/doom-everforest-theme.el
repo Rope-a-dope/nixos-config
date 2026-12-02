@@ -31,7 +31,7 @@ determine the exact padding."
 
 (defcustom doom-everforest-background nil
   "Choice between \"soft\", \"medium\" and \"hard\" background contrast.
-Defaults to \"soft\""
+Defaults to \"medium\", as in Neovim, Helix and Kakoune."
   :group 'doom-everforest-theme
   :type 'string)
 
@@ -56,22 +56,23 @@ Defaults to \"material\""
         ef/base2        "#4c555b"       ;; bg4
         ef/base3        "#53605c"       ;; bg5
         ef/base4        "#503946"))       ;; bg_visual
- ((equal doom-everforest-background "medium")
-  (setq ef/bg           "#2d353b"       ;; bg0
-        ef/bg-alt       "#232a2e"       ;; bg1
-        ef/base0        "#404c51"       ;; bg2
-        ef/base1        "#4a555b"       ;; bg3
-        ef/base2        "#525c62"       ;; bg4
-        ef/base3        "#596763"       ;; bg5
-        ef/base4        "#573e4c"))     ;; bg_visual
- (t
+ ((equal doom-everforest-background "soft")
   (setq ef/bg           "#333c43"       ;; bg0
         ef/bg-alt       "#293136"       ;; bg1
         ef/base0        "#465258"       ;; bg2
         ef/base1        "#505a60"       ;; bg3
         ef/base2        "#576268"       ;; bg4
         ef/base3        "#5f6d67"       ;; bg5
-        ef/base4        "#5d4251")))    ;; bg_visual
+        ef/base4        "#5d4251"))     ;; bg_visual
+ ;; medium: the current Everforest palette (same as Helix's everforest_dark)
+ (t
+  (setq ef/bg           "#2d353b"       ;; bg0
+        ef/bg-alt       "#232a2e"       ;; bg_dim
+        ef/base0        "#3d484d"       ;; bg2
+        ef/base1        "#475258"       ;; bg3
+        ef/base2        "#4f585e"       ;; bg4
+        ef/base3        "#56635f"       ;; bg5
+        ef/base4        "#543a48")))    ;; bg_visual
 
 (def-doom-theme doom-everforest
   "A dark theme inspired by Everforest"
@@ -104,21 +105,22 @@ Defaults to \"material\""
    (dark-cyan  `("#74ab82"      "#5699AF" "cyan"         )) ;; own
 
    ;; face categories -- required for all themes
+   ;; Syntax roles follow everforest-nvim, so code looks the same in Emacs,
+   ;; Neovim, Helix and Kakoune.
    (highlight      cyan)
    (vertical-bar   (doom-darken base1 0.1))
    (selection      dark-blue)
    (builtin        magenta)
-   (comments       (if doom-everforest-brighter-comments cyan
-                     (doom-blend magenta cyan 0.65)))
-   (doc-comments   (doom-lighten (if doom-everforest-brighter-comments dark-cyan green) 0.2))
+   (comments       (if doom-everforest-brighter-comments cyan base6)) ;; grey1
+   (doc-comments   (if doom-everforest-brighter-comments dark-cyan base6))
    (constants      violet)
-   (functions      cyan)
-   (keywords       (doom-lighten teal 0.1))
-   (methods        cyan)
-   (operators      blue)
-   (type           orange)
+   (functions      green)
+   (keywords       red)
+   (methods        green)
+   (operators      orange)
+   (type           yellow)
    (strings        green)
-   (variables      blue)
+   (variables      fg)
    (numbers        magenta)
    (region         `(,(doom-lighten (car bg-alt) 0.15) ,@(doom-lighten (cdr base1) 0.35)))
    (error          red)
