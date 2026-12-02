@@ -1,0 +1,5 @@
+# Helix's everforest_dark, matched to Neovim (everforest-nvim) and Kakoune:
+# the same palette, with strings green instead of aqua.
+inherits = "everforest_dark"
+
+"string" = "green"
