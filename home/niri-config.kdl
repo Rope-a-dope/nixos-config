@@ -369,6 +369,8 @@ binds {
     Super+D hotkey-overlay-title="Toggle Voice Dictation" { spawn "voxtype" "record" "toggle"; }
     Super+E hotkey-overlay-title="Open Doom Emacs" { spawn "emacsclient" "-c"; }
     Super+G hotkey-overlay-title="Open Image Manager: gThumb" { spawn "gthumb"; }
+    Super+Alt+K hotkey-overlay-title="Open Video Editor: Kdenlive" { spawn "kdenlive"; }
+    Super+Alt+O hotkey-overlay-title="Open Screen Recorder: OBS Studio" { spawn "obs"; }
     Super+Shift+S hotkey-overlay-title="Open Satty" { spawn-sh "noctalia msg screenshot-region --pipe-to-command --pipe-command 'satty -f -'"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 

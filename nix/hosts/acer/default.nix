@@ -10,21 +10,28 @@
       ./_hardware-configuration.nix
       ./_hardware.nix
 
-      {
-        networking.hostName = "acer";
+      (
+        { pkgs, ... }:
+        {
+          networking.hostName = "acer";
 
-        my.sshFrom = [ "lenovo" ];
+          my.sshFrom = [ "lenovo" ];
 
-        # Syncthing keeps its data on the second disk.
-        services.syncthing.guiAddress = "127.0.0.1:8385";
-        systemd.services.syncthing = {
-          requires = [ "mnt-smallv.mount" ];
-          after = [ "mnt-smallv.mount" ];
-        };
+          # Screen recording and video editing.
+          programs.obs-studio.enable = true;
+          environment.systemPackages = [ pkgs.kdePackages.kdenlive ];
 
-        # Set this to the release used for the initial Acer installation.
-        system.stateVersion = "26.05";
-      }
+          # Syncthing keeps its data on the second disk.
+          services.syncthing.guiAddress = "127.0.0.1:8385";
+          systemd.services.syncthing = {
+            requires = [ "mnt-smallv.mount" ];
+            after = [ "mnt-smallv.mount" ];
+          };
+
+          # Set this to the release used for the initial Acer installation.
+          system.stateVersion = "26.05";
+        }
+      )
     ];
   };
 }
