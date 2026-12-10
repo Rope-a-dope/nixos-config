@@ -43,11 +43,13 @@
 
           my.sshFrom = [ "lenovo" ];
 
-          # Screen recording and video editing.
+          # YouTube video production: screen recording, editing, media
+          # conversion, graphics, and VoiceStudio for voice (TTS/dictation).
           programs.obs-studio.enable = true;
-          # VoiceStudio: voice (TTS) and dictation desktop app.
           environment.systemPackages = [
             pkgs.kdePackages.kdenlive
+            pkgs.ffmpeg
+            pkgs.inkscape
             voicestudio
           ];
 
