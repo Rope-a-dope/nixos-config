@@ -371,6 +371,8 @@ binds {
     Super+G hotkey-overlay-title="Open Image Manager: gThumb" { spawn "gthumb"; }
     Super+Alt+K hotkey-overlay-title="Open Video Editor: Kdenlive" { spawn "kdenlive"; }
     Super+Alt+O hotkey-overlay-title="Open Screen Recorder: OBS Studio" { spawn "obs"; }
+    Super+Alt+V hotkey-overlay-title="Open Voice Studio: VoiceStudio" { spawn "voicestudio"; }
+    Super+Alt+I hotkey-overlay-title="Open Graphics Editor: Inkscape" { spawn "inkscape"; }
     Super+Shift+S hotkey-overlay-title="Open Satty" { spawn-sh "noctalia msg screenshot-region --pipe-to-command --pipe-command 'satty -f -'"; }
     Super+Alt+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
 
