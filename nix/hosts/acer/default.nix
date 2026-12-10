@@ -18,6 +18,9 @@
           # which keeps the store's read-only modes, so `uv sync` then fails
           # with EACCES on uv.lock. Make each staged copy user-writable.
           # Also expose the NVIDIA driver so the CUDA build of PyTorch works.
+          # Drop each workaround once its upstream issue is fixed:
+          #   https://github.com/debpalash/VoiceStudio/issues/4764 (EACCES)
+          #   https://github.com/debpalash/VoiceStudio/issues/4765 (libcuda)
           voicestudio = inputs.voicestudio.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
             installPhase = old.installPhase + ''
               main="$out/libexec/electron/resources/app/out/main/index.js"
