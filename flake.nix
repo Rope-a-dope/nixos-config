@@ -61,6 +61,10 @@
       flake = false;
     };
 
+    # VoiceStudio desktop app (Acer). Keeps its own nixpkgs: the package
+    # pins an Electron release from it.
+    voicestudio.url = "github:debpalash/VoiceStudio";
+
     voxtype = {
       url = "github:peteonrails/voxtype/v1.2.1";
       inputs.nixpkgs.follows = "nixpkgs";

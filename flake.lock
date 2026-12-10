@@ -231,6 +231,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_2": {
+      "locked": {
+        "lastModified": 1794042290,
+        "narHash": "sha256-ziZn2PvCJE5JEEpqTdxXwJpPB+L3YqoCpTAMCzyaP3U=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "f4a03c008967841f2a0b3cb7c436fc6fc31671f6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "noctalia": {
       "inputs": {
         "nixpkgs": [
@@ -268,6 +284,7 @@
         "noctalia": "noctalia",
         "sops-nix": "sops-nix",
         "superpowers": "superpowers",
+        "voicestudio": "voicestudio",
         "voxtype": "voxtype"
       }
     },
@@ -319,6 +336,24 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "voicestudio": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_2"
+      },
+      "locked": {
+        "lastModified": 1796923396,
+        "narHash": "sha256-qZxX67PRkEj5054ptPj6i/jgu3u83mgY/r9DDRyPoJM=",
+        "owner": "debpalash",
+        "repo": "VoiceStudio",
+        "rev": "31a2c651462b003f432d489a07d27dc1227b9a1a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "debpalash",
+        "repo": "VoiceStudio",
         "type": "github"
       }
     },
