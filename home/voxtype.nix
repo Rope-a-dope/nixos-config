@@ -23,14 +23,16 @@ in
     enable = true;
     package = voxtype;
 
-    model.name = "base.en";
+    # Parakeet (ONNX). The model is downloaded by `voxtype setup model` into
+    # ~/.local/share/voxtype/models; voxtype resolves the bare name there.
+    engine = "parakeet";
 
     service.enable = true;
 
     settings = {
-      hotkey.enabled = false;
+      parakeet.model = "parakeet-tdt-0.6b-v3-int8";
 
-      whisper.language = "en";
+      hotkey.enabled = false;
 
       output = {
         mode = "type";
@@ -38,4 +40,10 @@ in
       };
     };
   };
+
+  # Voxtype's TUI saves over this file, replacing Home Manager's symlink with a
+  # regular file (and leaving a one-time config.toml.bak). That makes the next
+  # activation refuse to clobber it. Everything is declared above, so let Home
+  # Manager overwrite it; make lasting changes here, not in the TUI.
+  xdg.configFile."voxtype/config.toml".force = true;
 }

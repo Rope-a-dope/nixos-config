@@ -24,6 +24,12 @@
 
   xdg.configFile."niri/config.kdl".source = ./niri-config.kdl;
 
+  # Apps that register handlers (`xdg-mime default`, Claude Code's
+  # claude-cli:// handler) rewrite mimeapps.list in place, turning the
+  # symlink into a regular file that blocks the next activation. All the
+  # associations are declared here, so overwrite it.
+  xdg.configFile."mimeapps.list".force = true;
+
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {

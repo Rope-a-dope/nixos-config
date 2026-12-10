@@ -6,6 +6,7 @@
       brave-origin
       mpv
       qimgv
+      rustdesk-flutter
       gthumb
       wl-clipboard
     ];
